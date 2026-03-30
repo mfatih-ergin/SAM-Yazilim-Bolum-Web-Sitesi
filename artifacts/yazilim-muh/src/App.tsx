@@ -4,6 +4,7 @@ import { ThemeProvider } from "./components/ThemeProvider";
 import MainLayout from "./components/layout/MainLayout";
 import Home from "./pages/Home";
 import SubPage from "./pages/SubPage";
+import AkademikKadroPage from "./pages/AkademikKadroPage";
 import GenericPage from "./pages/Page";
 import NotFound from "./pages/not-found";
 import pages from "./data/pages";
@@ -17,15 +18,22 @@ const queryClient = new QueryClient({
   },
 });
 
-function CategoryPage() {
-  return null;
-}
-
 function DynamicPage(props: { params: { category: string; slug: string } }) {
   const key = `${props.params.category}/${props.params.slug}`;
+
+  // Akademik kadro sayfaları -> özel bileşen
+  if (
+    props.params.category === "akademik-kadro" &&
+    (props.params.slug === "ogretim-uyeleri" ||
+      props.params.slug === "arastirma-gorevlileri")
+  ) {
+    return <AkademikKadroPage />;
+  }
+
   if (pages[key]) {
     return <SubPage />;
   }
+
   return <GenericPage />;
 }
 
