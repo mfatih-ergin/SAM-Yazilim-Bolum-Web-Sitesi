@@ -2,6 +2,7 @@ import { useParams } from "wouter";
 import { motion } from "framer-motion";
 import { FileText, ArrowLeft } from "lucide-react";
 import { Link } from "wouter";
+import { slugify } from "@/lib/utils";
 
 // Helper to format slug to title case text
 function formatTitle(slug: string) {
