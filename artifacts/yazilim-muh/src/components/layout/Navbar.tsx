@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown, Menu, X, Mail, Phone, MapPin } from "lucide-react";
+import { ChevronDown, Menu, X, Mail, Phone, Sun, Moon } from "lucide-react";
+import { useTheme } from "next-themes";
 import { cn, slugify } from "@/lib/utils";
 
 const topNavItems = [
@@ -79,6 +80,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [location] = useLocation();
+  const { theme, setTheme } = useTheme();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -151,6 +153,20 @@ export default function Navbar() {
                 <DropdownMenu key={nav.title} title={nav.title} items={nav.items} isScrolled={scrolled} />
               ))}
             </nav>
+
+            {/* Theme Toggle */}
+            <button
+              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+              className={cn(
+                "flex items-center justify-center w-9 h-9 rounded-lg transition-colors duration-200 border",
+                scrolled || mobileMenuOpen
+                  ? "border-border text-foreground hover:bg-muted"
+                  : "border-white/20 text-white hover:bg-white/10"
+              )}
+              aria-label="Tema değiştir"
+            >
+              {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
 
             {/* Mobile Menu Toggle */}
             <button 

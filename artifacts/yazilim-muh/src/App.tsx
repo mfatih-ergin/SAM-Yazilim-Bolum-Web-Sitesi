@@ -1,9 +1,12 @@
 import { Switch, Route, Router as WouterRouter } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { ThemeProvider } from "./components/ThemeProvider";
 import MainLayout from "./components/layout/MainLayout";
 import Home from "./pages/Home";
+import SubPage from "./pages/SubPage";
 import GenericPage from "./pages/Page";
 import NotFound from "./pages/not-found";
+import pages from "./data/pages";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -14,18 +17,25 @@ const queryClient = new QueryClient({
   },
 });
 
+function CategoryPage() {
+  return null;
+}
+
+function DynamicPage(props: { params: { category: string; slug: string } }) {
+  const key = `${props.params.category}/${props.params.slug}`;
+  if (pages[key]) {
+    return <SubPage />;
+  }
+  return <GenericPage />;
+}
+
 function Router() {
   return (
     <MainLayout>
       <Switch>
-        {/* Main Landing */}
         <Route path="/" component={Home} />
-        
-        {/* Dynamic catch-all for the 40+ dropdown links */}
-        <Route path="/:category/:slug" component={GenericPage} />
+        <Route path="/:category/:slug" component={DynamicPage} />
         <Route path="/:slug" component={GenericPage} />
-        
-        {/* Fallback */}
         <Route component={NotFound} />
       </Switch>
     </MainLayout>
@@ -34,11 +44,13 @@ function Router() {
 
 function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-        <Router />
-      </WouterRouter>
-    </QueryClientProvider>
+    <ThemeProvider>
+      <QueryClientProvider client={queryClient}>
+        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+          <Router />
+        </WouterRouter>
+      </QueryClientProvider>
+    </ThemeProvider>
   );
 }
 
