@@ -132,7 +132,7 @@ export default function Navbar() {
           <div className="flex justify-between items-center h-20">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-3 group relative z-50">
-              <div className="w-12 h-12 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 p-2 flex items-center justify-center transition-transform group-hover:scale-105">
+              <div className="w-14 h-14 rounded-full bg-white p-1 flex items-center justify-center transition-transform group-hover:scale-105 shadow-md">
                 <img src={`${import.meta.env.BASE_URL}images/logo.png`} alt="Samsun Üniversitesi Logo" className="w-full h-full object-contain" />
               </div>
               <div className="flex flex-col">
