@@ -1,0 +1,114 @@
+@reference "../index.css";
+
+.container {
+  @apply w-full min-h-screen bg-background pb-24;
+}
+
+
+.headerSection {
+  @apply bg-primary pt-32 pb-16 relative overflow-hidden;
+}
+
+.headerBgImage {
+  @apply absolute inset-0 opacity-5 mix-blend-overlay bg-cover bg-center;
+  background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2000&auto=format&fit=crop');
+}
+
+.headerGradient {
+  @apply absolute inset-0 bg-gradient-to-t from-primary via-primary/80 to-transparent;
+}
+
+.headerContent {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10;
+}
+
+.breadcrumb {
+  @apply flex items-center gap-2 text-white/60 text-sm font-medium mb-4;
+}
+
+.breadcrumbLink {
+  @apply hover:text-white transition-colors;
+}
+
+.breadcrumbCategory {
+  @apply text-white/80;
+}
+
+.breadcrumbCurrent {
+  @apply text-secondary;
+}
+
+.pageTitle {
+  @apply text-4xl md:text-5xl font-display font-bold text-white mb-6;
+}
+
+
+.contentSection {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16;
+}
+
+.gridContainer {
+  @apply grid grid-cols-1 lg:grid-cols-4 gap-12;
+}
+
+
+.mainColumn {
+  @apply lg:col-span-3;
+}
+
+.placeholderCard {
+  @apply bg-card border border-border/50 rounded-2xl p-8 md:p-12 shadow-sm;
+}
+
+.placeholderContent {
+  @apply flex flex-col items-center justify-center py-16 text-center;
+}
+
+.placeholderIconWrapper {
+  @apply w-20 h-20 bg-muted rounded-full flex items-center justify-center mb-6;
+}
+
+.placeholderIcon {
+  @apply w-10 h-10 text-muted-foreground;
+}
+
+.placeholderTitle {
+  @apply text-2xl font-bold text-foreground mb-4;
+}
+
+.placeholderText {
+  @apply text-muted-foreground max-w-md mx-auto mb-8;
+}
+
+.returnButton {
+  @apply inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground font-semibold rounded-xl hover:bg-primary/90 transition-all shadow-md;
+}
+
+.returnButtonIcon {
+  @apply w-4 h-4;
+}
+
+
+.sidebarColumn {
+  @apply lg:col-span-1;
+}
+
+.sidebarCard {
+  @apply bg-muted/30 border border-border rounded-2xl p-6;
+}
+
+.sidebarTitle {
+  @apply text-lg font-bold text-foreground mb-4 pb-4 border-b border-border;
+}
+
+.sidebarList {
+  @apply space-y-3;
+}
+
+.sidebarListItemLink {
+  @apply text-sm font-medium text-muted-foreground hover:text-primary transition-colors flex items-center gap-2;
+}
+
+.sidebarListItemDot {
+  @apply w-1.5 h-1.5 rounded-full bg-primary/50;
+}

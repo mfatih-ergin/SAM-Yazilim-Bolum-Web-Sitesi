@@ -1,0 +1,189 @@
+@reference "../index.css";
+
+.container {
+  @apply w-full;
+}
+
+
+.headerSection {
+  @apply relative pt-32 pb-20 overflow-hidden bg-primary;
+}
+
+.headerBgGradient {
+  @apply absolute inset-0 bg-gradient-to-r from-primary via-primary to-secondary opacity-90;
+}
+
+.headerBgPattern {
+  @apply absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] mix-blend-overlay;
+}
+
+.headerContent {
+  @apply relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white;
+}
+
+.breadcrumb {
+  @apply flex items-center justify-center gap-2 text-sm font-medium text-white/70 mb-6;
+}
+
+.breadcrumbLink {
+  @apply hover:text-white transition-colors;
+}
+
+.breadcrumbCategory {
+  @apply capitalize;
+}
+
+.breadcrumbCurrent {
+  @apply text-white;
+}
+
+.pageTitle {
+  @apply text-4xl md:text-5xl font-display font-bold mb-4;
+}
+
+.pageSubtitle {
+  @apply text-lg text-white/80 max-w-2xl mx-auto;
+}
+
+
+.contentSection {
+  @apply py-20 bg-background relative;
+}
+
+.innerContainer {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+
+.messageCard {
+  @apply bg-card border border-border/50 rounded-3xl p-8 md:p-12 shadow-xl shadow-black/5 flex flex-col md:flex-row gap-8 items-center mb-24 relative overflow-hidden;
+}
+
+.messageQuoteIcon {
+  @apply absolute -top-4 -left-4 text-primary/5 w-32 h-32 rotate-180 pointer-events-none;
+}
+
+.messageImageWrapper {
+  @apply relative w-48 h-48 md:w-64 md:h-64 rounded-full overflow-hidden shrink-0 border-4 border-white shadow-xl;
+}
+
+.messageImage {
+  @apply w-full h-full object-cover;
+}
+
+.messageContent {
+  @apply flex-grow relative z-10;
+}
+
+.messageTitle {
+  @apply text-2xl font-bold text-foreground mb-4;
+}
+
+.messageText {
+  @apply text-muted-foreground leading-relaxed italic mb-6 text-lg;
+}
+
+.messageAuthor {
+  @apply font-bold text-primary text-xl;
+}
+
+.messageRole {
+  @apply text-sm text-muted-foreground font-semibold;
+}
+
+
+.sectionTitle {
+  @apply text-3xl font-display font-bold text-center mb-16;
+}
+
+.cardsGrid {
+  @apply grid md:grid-cols-2 lg:grid-cols-3 gap-8 justify-center;
+}
+
+
+.profileCard {
+  @apply bg-card border border-border/50 rounded-2xl overflow-hidden shadow-lg shadow-black/5 hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 relative;
+}
+
+.profileHeader {
+  @apply h-32 bg-gradient-to-r from-primary/10 to-secondary/10 relative;
+}
+
+.profileRoleBadge {
+  @apply absolute top-4 right-4 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full shadow-md z-10;
+}
+
+.profileAvatarWrapper {
+  @apply absolute -bottom-12 left-1/2 -translate-x-1/2 w-28 h-28 rounded-full border-4 border-card overflow-hidden bg-muted shadow-md;
+}
+
+.profileAvatar {
+  @apply w-full h-full object-cover group-hover:scale-110 transition-transform duration-500;
+}
+
+.profileInfo {
+  @apply pt-16 px-6 pb-6 text-center;
+}
+
+.profileName {
+  @apply text-xl font-bold text-foreground mb-1 group-hover:text-primary transition-colors;
+}
+
+.profileTitle {
+  @apply text-sm text-muted-foreground font-semibold mb-4;
+}
+
+.profileDesc {
+  @apply text-sm text-muted-foreground mb-6 line-clamp-2;
+}
+
+.contactList {
+  @apply space-y-2 text-sm text-left;
+}
+
+.contactItem {
+  @apply flex items-center gap-3 text-muted-foreground hover:text-primary transition-colors;
+}
+
+.contactIcon {
+  @apply w-4 h-4 text-primary shrink-0;
+}
+
+
+.orgSection {
+  @apply mt-24 bg-card border border-border/50 rounded-3xl p-8 md:p-12 shadow-sm text-center;
+}
+
+.orgTitle {
+  @apply text-2xl font-bold mb-8;
+}
+
+.orgChart {
+  @apply flex flex-col items-center gap-4;
+}
+
+.orgNode {
+  @apply px-6 py-3 bg-primary text-white rounded-xl font-bold shadow-md relative z-10 w-64;
+}
+
+.orgLineVertical {
+  @apply w-0.5 h-8 bg-border;
+}
+
+.orgRow {
+  @apply flex flex-wrap justify-center gap-8 relative pt-4;
+}
+
+.orgRow::before {
+  content: '';
+  @apply absolute top-0 left-1/2 -translate-x-1/2 w-[calc(100%-16rem)] h-0.5 bg-border hidden md:block;
+}
+
+.orgSubNode {
+  @apply px-6 py-3 bg-secondary/10 text-secondary border border-secondary/20 rounded-xl font-semibold w-64 relative;
+}
+
+.orgSubNode::before {
+  content: '';
+  @apply absolute -top-4 left-1/2 -translate-x-1/2 w-0.5 h-4 bg-border hidden md:block;
+}

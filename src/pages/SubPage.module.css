@@ -1,0 +1,202 @@
+@reference "../index.css";
+
+.container {
+  @apply w-full min-h-screen bg-background pb-24;
+}
+
+
+.sectionCard {
+  @apply bg-card border border-border rounded-xl p-5 flex flex-col gap-2 shadow-sm hover:shadow-md transition-shadow;
+}
+
+.cardHeader {
+  @apply flex items-start justify-between gap-2;
+}
+
+.cardTitle {
+  @apply text-base font-semibold text-foreground;
+}
+
+.cardBadge {
+  @apply shrink-0 text-xs font-medium px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20;
+}
+
+.cardDescription {
+  @apply text-sm text-muted-foreground leading-relaxed whitespace-pre-line;
+}
+
+
+.tableWrapper {
+  @apply overflow-x-auto rounded-xl border border-border;
+}
+
+.table {
+  @apply w-full text-sm;
+}
+
+.tableHeadRow {
+  @apply bg-muted/50;
+}
+
+.tableHeader {
+  @apply text-left px-4 py-3 font-semibold text-foreground border-b border-border;
+}
+
+.tableRow {
+  @apply even:bg-muted/20 hover:bg-muted/30 transition-colors;
+}
+
+.tableCell {
+  @apply px-4 py-3 text-muted-foreground border-b border-border/50;
+}
+
+
+.pageSection {
+  @apply space-y-4;
+}
+
+.sectionHeading {
+  @apply text-xl font-bold text-foreground border-l-4 border-primary pl-4;
+}
+
+.sectionText {
+  @apply text-muted-foreground leading-relaxed text-base;
+}
+
+.sectionList {
+  @apply space-y-2;
+}
+
+.sectionListItem {
+  @apply flex items-start gap-3 text-muted-foreground;
+}
+
+.sectionListItemDot {
+  @apply mt-2 w-2 h-2 rounded-full bg-primary shrink-0;
+}
+
+.sectionListItemText {
+  @apply leading-relaxed;
+}
+
+.sectionCardsGrid {
+  @apply grid grid-cols-1 sm:grid-cols-2 gap-4;
+}
+
+
+.notFoundContainer {
+  @apply w-full min-h-screen bg-background flex items-center justify-center;
+}
+
+.notFoundContent {
+  @apply text-center;
+}
+
+.notFoundText {
+  @apply text-muted-foreground;
+}
+
+.notFoundLink {
+  @apply mt-4 inline-flex items-center gap-2 text-primary font-medium hover:underline;
+}
+
+.notFoundLinkIcon {
+  @apply w-4 h-4;
+}
+
+
+.headerSection {
+  @apply bg-primary pt-32 pb-16 relative overflow-hidden;
+}
+
+.headerBgGradient {
+  @apply absolute inset-0 bg-gradient-to-br from-primary via-primary to-primary/80;
+}
+
+.headerBgPattern {
+  @apply absolute inset-0 opacity-10;
+  background-image: radial-gradient(circle at 20% 50%, white 1px, transparent 1px), radial-gradient(circle at 80% 50%, white 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.headerContent {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10;
+}
+
+.breadcrumb {
+  @apply flex items-center gap-2 text-white/60 text-sm font-medium mb-4 flex-wrap;
+}
+
+.breadcrumbLink {
+  @apply hover:text-white transition-colors;
+}
+
+.breadcrumbCategory {
+  @apply text-white/80 capitalize;
+}
+
+.breadcrumbCurrent {
+  @apply text-white font-semibold;
+}
+
+.pageTitle {
+  @apply text-4xl md:text-5xl font-bold text-white mb-4;
+}
+
+.pageSubtitle {
+  @apply text-white/70 text-lg max-w-2xl;
+}
+
+
+.contentSection {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16;
+}
+
+.gridContainer {
+  @apply grid grid-cols-1 lg:grid-cols-4 gap-12;
+}
+
+.mainColumn {
+  @apply lg:col-span-3 space-y-12;
+}
+
+
+.sidebar {
+  @apply lg:col-span-1 space-y-6;
+}
+
+.sidebarCard {
+  @apply bg-muted/30 border border-border rounded-2xl p-6;
+}
+
+.sidebarTitle {
+  @apply text-base font-bold text-foreground mb-4 pb-3 border-b border-border;
+}
+
+.sidebarList {
+  @apply space-y-2;
+}
+
+.sidebarLink {
+  @apply text-sm text-muted-foreground hover:text-primary transition-colors flex items-center gap-2 py-1;
+}
+
+.sidebarLinkDot {
+  @apply w-1.5 h-1.5 rounded-full bg-primary/50 shrink-0;
+}
+
+.contactCard {
+  @apply bg-primary/5 border border-primary/20 rounded-2xl p-6;
+}
+
+.contactTitle {
+  @apply text-base font-bold text-foreground mb-3;
+}
+
+.contactDesc {
+  @apply text-sm text-muted-foreground mb-4;
+}
+
+.contactButton {
+  @apply block w-full text-center text-sm font-semibold px-4 py-2.5 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 transition-colors;
+}

@@ -1,0 +1,9 @@
+@reference "../../index.css";
+
+.container {
+  @apply min-h-screen flex flex-col bg-background;
+}
+
+.mainContent {
+  @apply flex-grow;
+}

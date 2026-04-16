@@ -1,0 +1,250 @@
+.pageContainer {
+  min-height: 100vh;
+  margin-top: -80px; 
+  padding-top: 80px;
+  background-color: var(--background);
+  color: var(--foreground);
+  position: relative;
+  z-index: 1;
+}
+
+
+.pageContainer::before {
+  content: "";
+  position: fixed;
+  top: -10%;
+  left: -5%;
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle, var(--primary) 0%, transparent 60%);
+  opacity: 0.08;
+  filter: blur(80px);
+  z-index: -1;
+  pointer-events: none;
+  animation: float 20s ease-in-out infinite alternate;
+}
+
+.pageContainer::after {
+  content: "";
+  position: fixed;
+  bottom: -10%;
+  right: -5%;
+  width: 60vw;
+  height: 60vw;
+  background: radial-gradient(circle, var(--foreground) 0%, transparent 60%);
+  opacity: 0.03;
+  filter: blur(100px);
+  z-index: -1;
+  pointer-events: none;
+  animation: float 25s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes float {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(5%, 5%) scale(1.1); }
+  100% { transform: translate(-5%, -5%) scale(0.95); }
+}
+
+
+/* Using SubPage styles for header now, custom hero removed */
+
+
+.contentSection {
+  padding: 4rem 2rem 6rem;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+.classSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.classSectionTitle {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--foreground);
+  display: flex;
+  align-items: center;
+  margin: 0 0 1rem 0;
+  padding-left: 14px;
+  border-left: 6px solid #0a429a; /* Deep blue similar to the image */
+}
+
+:global(.dark) .classSectionTitle {
+  border-left: 6px solid #3b82f6; /* Bright blue for dark mode */
+}
+
+.semestersContainer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+.semesterCard {
+  background: color-mix(in srgb, var(--card) 85%, transparent);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px -10px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.semesterCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px -15px rgba(0, 0, 0, 0.1);
+  border-color: var(--primary-light);
+}
+
+:global(.dark) .semesterCard:hover {
+  border-color: rgba(var(--primary-rgb), 0.3);
+}
+
+:global(.dark) .semesterCard {
+  box-shadow: 0 8px 32px -10px rgba(0, 0, 0, 0.3);
+}
+
+.cardHeader {
+  background: color-mix(in srgb, var(--muted) 70%, transparent);
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cardTitle {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin: 0;
+}
+
+.tableWrapper {
+  overflow-x: auto;
+  padding: 0.5rem 0;
+}
+
+.modernTable {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.modernTable th {
+  padding: 0.75rem 1.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--border);
+}
+
+.modernTable td {
+  padding: 0.75rem 1.25rem;
+  font-size: 0.85rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--foreground);
+}
+
+.modernTable tr:last-child td {
+  border-bottom: none;
+}
+
+.modernTable tr:hover td {
+  background-color: var(--muted);
+}
+
+.courseCode {
+  font-weight: 600;
+  color: var(--primary);
+  width: 18%;
+  white-space: nowrap;
+}
+
+.courseName {
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.courseCredit {
+  font-weight: 600;
+  color: var(--muted-foreground);
+  width: 8%;
+  text-align: center;
+}
+
+.courseEcts {
+  width: 10%;
+  text-align: center;
+}
+
+.modernTable th:nth-child(3),
+.modernTable th:nth-child(4) {
+  text-align: center;
+}
+
+.ectsBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.15rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+:global(.dark) .ectsBadge {
+  background: rgba(var(--primary-rgb), 0.2);
+}
+
+.emptyState {
+  padding: 2.5rem;
+  text-align: center;
+  color: var(--muted-foreground);
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+
+@media (max-width: 1024px) {
+  .semestersContainer {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .heroSection {
+    padding: 4rem 1rem 3rem;
+  }
+  
+  .contentSection {
+    padding: 2rem 1rem;
+  }
+
+  .classSectionTitle {
+    font-size: 1.5rem;
+  }
+
+  .modernTable th,
+  .modernTable td {
+    padding: 0.75rem 1rem;
+  }
+  
+  .courseName {
+    min-width: 150px;
+  }
+}

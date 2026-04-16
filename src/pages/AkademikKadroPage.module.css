@@ -1,0 +1,127 @@
+@reference "../index.css";
+
+.container {
+  @apply w-full min-h-screen bg-background pb-24;
+}
+
+
+.headerSection {
+  @apply bg-primary pt-32 pb-16 relative overflow-hidden;
+}
+
+.headerBgGradient {
+  @apply absolute inset-0 bg-gradient-to-br from-primary via-primary to-primary/80;
+}
+
+.headerBgPattern {
+  @apply absolute inset-0 opacity-10;
+  background-image: radial-gradient(circle at 20% 50%, white 1px, transparent 1px), radial-gradient(circle at 80% 50%, white 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.headerContent {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10;
+}
+
+.breadcrumb {
+  @apply flex items-center gap-2 text-white/60 text-sm font-medium mb-4;
+}
+
+.breadcrumbLink {
+  @apply hover:text-white transition-colors;
+}
+
+.breadcrumbCurrent {
+  @apply text-white font-semibold;
+}
+
+.pageTitle {
+  @apply text-4xl md:text-5xl font-bold text-white mb-4;
+}
+
+.pageDescription {
+  @apply text-white/70 text-lg max-w-2xl;
+}
+
+
+.mainContent {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-20;
+}
+
+.sectionHeader {
+  @apply mb-10;
+}
+
+.sectionTitleContainer {
+  @apply flex items-center gap-3 mb-2;
+}
+
+.sectionIcon {
+  @apply w-6 h-6 text-primary;
+}
+
+.sectionTitle {
+  @apply text-2xl font-bold text-foreground border-l-4 border-primary pl-4;
+}
+
+.sectionSubtitle {
+  @apply text-muted-foreground ml-13;
+}
+
+.gridContainer {
+  @apply grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6;
+}
+
+
+.card {
+  @apply bg-card border border-border rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow;
+}
+
+.cardImageWrapper {
+  @apply relative bg-muted flex items-center justify-center h-52 overflow-hidden;
+}
+
+.cardImage {
+  @apply w-full h-full object-cover group-hover:scale-105 transition-transform duration-500;
+}
+
+.cardBadge {
+  @apply absolute top-3 left-3 text-xs font-semibold px-2.5 py-1 rounded-full bg-primary text-primary-foreground shadow;
+}
+
+.cardInfo {
+  @apply p-5;
+}
+
+.cardName {
+  @apply text-base font-bold text-foreground leading-tight;
+}
+
+.cardRole {
+  @apply mt-1 text-xs font-medium text-primary;
+}
+
+.cardResearch {
+  @apply mt-2 text-xs text-muted-foreground leading-relaxed;
+}
+
+.cardLink {
+  @apply mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline;
+}
+
+.cardLinkIcon {
+  @apply w-3 h-3;
+}
+
+
+.sourceLinkContainer {
+  @apply text-center;
+}
+
+.sourceLink {
+  @apply inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors;
+}
+
+.sourceLinkIcon {
+  @apply w-4 h-4;
+}
